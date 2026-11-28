@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 247 245; --surface: 255 255 255; --sunken: 241 241 238; --line: 226 226 221;
+  --ink: 28 30 29; --mute: 102 108 105; --accent: 4 120 87; --accent-ink: 255 255 255;
+  --danger: 185 28 28; --warn: 180 83 9;
+  color-scheme: light;
+}
+.dark {
+  --bg: 22 24 23; --surface: 30 33 32; --sunken: 38 41 40; --line: 54 58 56;
+  --ink: 236 238 236; --mute: 152 160 156; --accent: 52 211 153; --accent-ink: 6 40 28;
+  --danger: 248 113 113; --warn: 251 191 36;
+  color-scheme: dark;
+}
+html { -webkit-tap-highlight-color: transparent; background: rgb(var(--bg)); -webkit-text-size-adjust: 100%; }
+/* Sensación de app: el chrome de la interfaz no se selecciona y no hay menú de pulsación larga en iOS */
+nav, button, header { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+body { overscroll-behavior-y: contain; }
+body { @apply bg-bg font-sans text-ink antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; }
+button, a, input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+select { background-color: rgb(var(--surface)); color: rgb(var(--ink)); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .24s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
