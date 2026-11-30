@@ -7,7 +7,10 @@
   --ink: 28 30 29; --mute: 102 108 105; --accent: 4 120 87; --accent-ink: 255 255 255;
   --danger: 185 28 28; --warn: 180 83 9;
   color-scheme: light;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
+/* App instalada (iOS/Android): el indicador de inicio no debe tapar la barra inferior, aunque env() no se resuelva */
+.standalone { --safe-bottom: max(env(safe-area-inset-bottom, 0px), 1.75rem); }
 .dark {
   --bg: 22 24 23; --surface: 30 33 32; --sunken: 38 41 40; --line: 54 58 56;
   --ink: 236 238 236; --mute: 152 160 156; --accent: 52 211 153; --accent-ink: 6 40 28;

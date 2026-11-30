@@ -14,6 +14,15 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      /* Aplica el tema antes de que cargue React: evita el parpadeo claro→oscuro */
+      try {
+        var p = (JSON.parse(localStorage.getItem('trackit:settings:v1') || '{}')).themePref || 'system';
+        var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#161817');
+      } catch (e) {}
+    </script>
     <title>TRACKIT · Suscripciones bajo control</title>
   </head>
   <body>

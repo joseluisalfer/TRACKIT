@@ -1,27 +1,18 @@
-import type { Category, Frequency, Status } from '@/types'
+import type { BuiltinCategory, CycleUnit, Frequency, Status } from '@/types'
 
-export const CATEGORIES: { id: Category; label: string; color: string }[] = [
-  { id: 'streaming', label: 'Streaming', color: '#059669' },
-  { id: 'music', label: 'Música', color: '#0d9488' },
-  { id: 'software', label: 'Software', color: '#2563eb' },
-  { id: 'gaming', label: 'Gaming', color: '#7c3aed' },
-  { id: 'productivity', label: 'Productividad', color: '#d97706' },
-  { id: 'storage', label: 'Almacenamiento', color: '#64748b' },
-  { id: 'fitness', label: 'Fitness', color: '#dc2626' },
-  { id: 'other', label: 'Otros', color: '#a8a29e' },
+/** Solo ids y colores: las etiquetas se traducen con `cat.*`, `freq.*` y `status.*`. */
+export const CATEGORIES: { id: BuiltinCategory; color: string }[] = [
+  { id: 'streaming', color: '#059669' }, { id: 'music', color: '#0d9488' },
+  { id: 'software', color: '#2563eb' }, { id: 'gaming', color: '#7c3aed' },
+  { id: 'productivity', color: '#d97706' }, { id: 'storage', color: '#64748b' },
+  { id: 'fitness', color: '#dc2626' }, { id: 'other', color: '#a8a29e' },
 ]
-export const FREQUENCIES: { id: Frequency; label: string; short: string }[] = [
-  { id: 'weekly', label: 'Semanal', short: 'sem' },
-  { id: 'monthly', label: 'Mensual', short: 'mes' },
-  { id: 'quarterly', label: 'Trimestral', short: 'trim' },
-  { id: 'semiannual', label: 'Semestral', short: 'sem.' },
-  { id: 'yearly', label: 'Anual', short: 'año' },
+/** Colores disponibles para categorías personalizadas. */
+export const PALETTE = ['#e11d48', '#db2777', '#9333ea', '#4f46e5', '#0284c7', '#0891b2', '#16a34a', '#ca8a04', '#ea580c', '#78716c']
+export const FREQUENCIES: { id: Frequency }[] = [
+  { id: 'weekly' }, { id: 'monthly' }, { id: 'quarterly' }, { id: 'semiannual' }, { id: 'yearly' }, { id: 'custom' },
 ]
-export const STATUSES: { id: Status; label: string }[] = [
-  { id: 'active', label: 'Activa' },
-  { id: 'inactive', label: 'Pausada' },
-  { id: 'cancelled', label: 'Cancelada' },
-]
+export const CYCLE_UNITS: CycleUnit[] = ['weeks', 'months', 'years']
+export const STATUSES: { id: Status }[] = [{ id: 'active' }, { id: 'inactive' }, { id: 'cancelled' }]
 export const CURRENCIES = ['EUR', 'USD', 'GBP']
-export const categoryOf = (id: Category) => CATEGORIES.find((c) => c.id === id)!
-export const freqOf = (id: Frequency) => FREQUENCIES.find((f) => f.id === id)!
+export const DEFAULT_PROFILE_ID = 'p-default'

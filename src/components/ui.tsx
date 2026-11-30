@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { categoryOf } from '@/data/constants'
+import { useCategories } from '@/hooks/useCategories'
+import { useI18n } from '@/hooks/useI18n'
 import type { Category } from '@/types'
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' | 'danger' }
@@ -29,6 +30,7 @@ export function Field({ label, error, id, children }: { label: string; error?: s
 }
 
 export function Dialog({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: ReactNode }) {
+  const { t } = useI18n()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const d = ref.current
@@ -41,10 +43,10 @@ export function Dialog({ open, title, onClose, children }: { open: boolean; titl
       aria-labelledby="dlg-title"
       className="m-auto w-[min(32rem,calc(100vw-1.5rem))] max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/40">
       {open && (
-        <div className="max-h-[85dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="max-h-[85dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,var(--safe-bottom))]">
           <div className="mb-4 flex items-center justify-between">
             <h2 id="dlg-title" className="text-lg font-semibold">{title}</h2>
-            <button type="button" onClick={onClose} aria-label="Cerrar" className="grid size-10 place-items-center rounded-lg hover:bg-sunken">
+            <button type="button" onClick={onClose} aria-label={t('common.close')} className="grid size-10 place-items-center rounded-lg hover:bg-sunken">
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
@@ -58,11 +60,12 @@ export function Dialog({ open, title, onClose, children }: { open: boolean; titl
 export function Confirm({ open, title, text, action, onConfirm, onClose }: {
   open: boolean; title: string; text: string; action: string; onConfirm: () => void; onClose: () => void
 }) {
+  const { t } = useI18n()
   return (
     <Dialog open={open} title={title} onClose={onClose}>
       <p className="mb-5 text-sm text-mute">{text}</p>
       <div className="flex justify-end gap-2">
-        <Button onClick={onClose}>Cancelar</Button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
         <Button variant="danger" onClick={() => { onConfirm(); onClose() }}>{action}</Button>
       </div>
     </Dialog>
@@ -71,7 +74,7 @@ export function Confirm({ open, title, text, action, onConfirm, onClose }: {
 
 /** Identidad visual: monograma sobre el color de la categoría (sin emojis). */
 export function Monogram({ name, category }: { name: string; category: Category }) {
-  const c = categoryOf(category).color
+  const c = useCategories().colorOf(category)
   return (
     <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg text-sm font-bold"
       style={{ backgroundColor: `${c}22`, color: c }}>
@@ -89,4 +92,8 @@ export function EmptyState({ icon, title, text, children }: { icon: ReactNode; t
       {children}
     </div>
   )
+}
+
+export function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return <button type="button" aria-label={label} title={label} onClick={onClick} className="grid size-10 place-items-center rounded-lg text-mute transition-colors hover:bg-sunken hover:text-ink">{children}</button>
 }
