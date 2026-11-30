@@ -72,7 +72,7 @@ export default function Subscriptions() {
 
       {rows.length === 0 ? (
         <EmptyState icon={<Search className="size-8" aria-hidden="true" />}
-          title={subs.length ? t('subs.noResults') : t('subs.emptyTitle')}
+          title={subs.length ? t('subs.noResults') : t('dash.emptyTitle')}
           text={subs.length ? t('subs.noResultsText') : t('subs.emptyText')} />
       ) : (
         <ul className="divide-y divide-line border-y border-line">
